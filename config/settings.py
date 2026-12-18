@@ -27,9 +27,33 @@ SECRET_KEY = os.environ.get(
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    '[::1]',
+    'student-mnagement-systemmmm.vercel.app',
+    '.vercel.app',
+]
+
+allowed_hosts_env = os.environ.get('DJANGO_ALLOWED_HOSTS')
+if allowed_hosts_env:
+    ALLOWED_HOSTS.extend(
+        host.strip() for host in allowed_hosts_env.split(',') if host.strip()
+    )
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://student-mnagement-systemmmm.vercel.app',
+]
+
+csrf_origins_env = os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS')
+if csrf_origins_env:
+    CSRF_TRUSTED_ORIGINS.extend(
+        origin.strip()
+        for origin in csrf_origins_env.split(',')
+        if origin.strip()
+    )
 
 
 # Application definition
