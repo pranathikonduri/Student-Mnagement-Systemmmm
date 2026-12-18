@@ -52,6 +52,20 @@ python manage.py test students
 python manage.py makemigrations --check --dry-run
 ```
 
+## Vercel deployment
+
+Vercel's serverless filesystem is not persistent, so SQLite cannot be used there.
+Provision a managed PostgreSQL database and add its connection URL as
+`DATABASE_URL` in the Vercel project's environment variables for Production and
+Preview. Also set a private `DJANGO_SECRET_KEY` and `DJANGO_DEBUG=False`.
+
+Run migrations against that same database before using the deployed app:
+
+```powershell
+$env:DATABASE_URL = "your managed PostgreSQL connection URL"
+python manage.py migrate
+```
+
 ## Project structure
 
 ```text
