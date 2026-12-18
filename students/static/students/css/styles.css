@@ -1,0 +1,18 @@
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-page {
+    min-height: 65vh;
+}
+
+.student-actions .btn {
+    min-width: 4.75rem;
+}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.student_name }} | Student Management System{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <section class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex flex-column flex-sm-row justify-content-between gap-3 mb-4">
+                        <div>
+                            <h1 class="h3 mb-1">{{ student.student_name }}</h1>
+                            <p class="text-secondary mb-0">Roll number: {{ student.roll_number }}</p>
+                        </div>
+                        <div class="d-flex gap-2 align-self-start">
+                            <a class="btn btn-outline-primary" href="{% url 'student_update' student.pk %}">
+                                Edit
+                            </a>
+                            <a class="btn btn-outline-danger" href="{% url 'student_delete' student.pk %}">
+                                Delete
+                            </a>
+                            <a class="btn btn-outline-secondary" href="{% url 'dashboard' %}">
+                                Back to dashboard
+                            </a>
+                        </div>
+                    </div>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Email</dt>
+                        <dd class="col-sm-8">{{ student.email }}</dd>
+
+                        <dt class="col-sm-4">Department / Branch</dt>
+                        <dd class="col-sm-8">{{ student.department }}</dd>
+
+                        <dt class="col-sm-4">Year</dt>
+                        <dd class="col-sm-8">{{ student.year }}</dd>
+
+                        <dt class="col-sm-4">Course</dt>
+                        <dd class="col-sm-8">{{ student.course }}</dd>
+
+                        <dt class="col-sm-4">Phone number</dt>
+                        <dd class="col-sm-8">{{ student.phone_number }}</dd>
+                    </dl>
+                </div>
+            </section>
+        </div>
+    </div>
+{% endblock %}
