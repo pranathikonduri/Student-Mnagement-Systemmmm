@@ -26,6 +26,10 @@ class StudentManagementTests(TestCase):
             phone_number='9876543210',
         )
 
+    def test_home_redirects_to_dashboard(self):
+        response = self.client.get('/')
+        self.assertRedirects(response, reverse('dashboard'), fetch_redirect_response=False)
+
     def student_data(self, **overrides):
         data = {
             'student_name': 'Priya Rao',
